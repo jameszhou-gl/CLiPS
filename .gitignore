@@ -1,0 +1,23 @@
+# Credentialed-access data must never be committed
+dataset/
+output/
+*.parquet
+*.pt
+*.safetensors
+*.npz
+
+# Environment / secrets
+.env
+.env.*
+
+# Caches
+__pycache__/
+**/__pycache__/
+*.pyc
+.pytest_cache/
+wandb/
+
+# Cluster logs
+*.o[0-9]*
+pbs_logs_tmp/
+.DS_Store

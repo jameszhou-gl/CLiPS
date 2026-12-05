@@ -1,0 +1,45 @@
+version: 4.0
+
+concetps:
+  demographics:
+    AGE: true
+    SEX: true
+    RACE: true
+    MARITAL_STATUS: true
+    YEAR: true
+  clinical_codes:
+    ICD10CM: true
+    ICD10PCS: true
+    LAB: true
+    _Q: true
+    ATC: true
+    DEATH: true
+  specials:
+    START_RECORD: true
+    END_RECORD: true
+    START_VISIT: true
+    END_VISIT: true
+  temporal:
+    within_visit:
+      enabled: true
+      gap_threshold_min: 5 # TODO: now we exclude time gaps<5 minutes, reduce this value to see how's the performance
+    between_visits:
+      enabled: false # not used in visit-level mode (each visit is independent)
+
+sequence:
+  packing: padded # each visit is a standalone sample (paired with its discharge note); pad at training time
+  max_seq_length: 2048
+
+aux_embeddings:
+  semantic:
+    enabled: true
+    model: emilyalsentzer/Bio_ClinicalBERT
+    dim: 768 # load from ClinicalBERT, should be 768 only
+  hierarchy:
+    enabled: true
+    dim: 384
+
+wandb:
+  project: CLiPS-v1
+huggingface:
+  repo: "jameszhou-gl/CLiPS-v1"
