@@ -185,11 +185,14 @@ The judges call `gemini-3.5-flash-lite`, `kimi-k2.5` and `deepseek-v4-pro` throu
 If you find our work useful in your research, please consider citing:
 
 ```tex
-@inproceedings{zhou2027clips,
-      title={Simulating the Patient, Not Just the Population: Aligning Autoregressive Patient Simulators for Clinical Faithfulness},
+@misc{zhou2026simulatingpatientjustpopulation,
+      title={Simulating the Patient, Not Just the Population: Aligning Autoregressive Patient Simulators for Clinical Faithfulness}, 
       author={Guanglin Zhou and Chaiquan Li and Jinghui Liu and Sebastiano Barbieri},
-      booktitle={Proceedings of the AAAI Conference on Artificial Intelligence},
-      year={2027}
+      year={2026},
+      eprint={2612.09457},
+      archivePrefix={arXiv},
+      primaryClass={cs.AI},
+      url={https://arxiv.org/abs/2612.09457}, 
 }
 ```
 
